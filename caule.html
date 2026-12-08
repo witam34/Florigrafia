@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herbário dos Sentimentos</title>
+<link href="https://fonts.googleapis.com/css2?family=La+Belle+Aurore&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#4a3b2a;font:17px/1.7 'IM Fell English',Georgia,serif;background:#f7efdd repeating-linear-gradient(0deg,#a8b58a2e 0 22px,transparent 22px 44px);}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,#a8b58a2e 0 22px,transparent 22px 44px)}
+main{max-width:860px;margin:auto;padding:28px 16px 160px;text-align:center}
+h1{font:400 clamp(36px,8vw,62px)/1.2 'La Belle Aurore',cursive;margin:0;color:#56663f}
+#janela{position:relative;width:min(100%,430px);height:430px;margin:14px auto;border:14px solid #8a6342;border-radius:220px 220px 10px 10px;overflow:hidden;background:linear-gradient(#bcd8dc,#fbe3c4 65%,#a9bc7c 65%,#728a4c);box-shadow:inset 0 0 0 4px #5d3f28,0 16px 30px #5d3f2855}
+#janela svg{width:100%;height:100%}
+.flor{transform-box:fill-box;transform-origin:bottom;animation:vento 5s ease-in-out infinite alternate}
+@keyframes vento{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+#form{position:absolute;left:8%;right:8%;top:42%;background:#fffaf0;padding:14px;border:2px dashed #b5766b;outline:6px solid #fffaf0;transform:rotate(-1.5deg);box-shadow:0 8px 18px #4a3b2a44}
+label{font:24px 'La Belle Aurore',cursive}
+input{font:italic 22px 'IM Fell English',serif;background:none;border:0;border-bottom:1px solid #8a6342;color:inherit;text-align:center;width:100%}
+:focus-visible{outline:2px solid #a34f5d;outline-offset:3px}
+#ficha{display:flex;flex-wrap:wrap;gap:36px;margin-top:36px;text-align:left;align-items:flex-start;justify-content:center}
+#ficha[hidden]{display:none}
+figure{margin:0;width:min(100%,330px);background:#fffaf0;padding:14px;transform:rotate(-2deg);box-shadow:0 12px 28px #4a3b2a44;position:relative;text-align:center}
+figure::before{content:'';position:absolute;width:110px;height:28px;background:#d9a5a0bb;top:-13px;left:calc(50% - 55px);transform:rotate(4deg)}
+#foto{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:50% 50% 0 0}
+#foto.revela{animation:revela 2.5s ease-out}
+@keyframes revela{from{filter:sepia(1) blur(7px);opacity:0}}
+#nome{font:400 34px 'La Belle Aurore',cursive}
+article{flex:1 1 300px;background:#fffaf0;padding:8px 22px 22px;border:2px dashed #a8b58a;outline:7px solid #fffaf0}
+h2{font-weight:400;font-style:italic;margin:16px 0 4px;color:#a34f5d}
+a{color:#56663f}
+@media(prefers-reduced-motion:reduce){.flor,#foto.revela{animation:none}}
+body{color:#3d2412;background:radial-gradient(ellipse 30% 18% at 8% 12%,#a8682a55,transparent),radial-gradient(ellipse 22% 28% at 96% 70%,#8a4b1f44,transparent),radial-gradient(circle at 70% 8%,#c9954f44,transparent 25%),radial-gradient(ellipse at center,#f8ecce 40%,#d9b57c);border:10px solid #8e2f24}
+body::before{display:none}
+h1{color:#7c2418}
+#janela{border:0;box-shadow:none;background:none;border-radius:0;height:540px;overflow:visible}
+#janela svg{overflow:visible}
+#form{top:56%;background:#f6e6c2f2;border:1px solid #6b4423;outline:4px double #6b4423aa;box-shadow:3px 8px 18px #5a341655}
+figure,article{background:#fbf1d8;border:1px solid #6b4423;outline:3px double #6b442388}
+figure::before{background:#c9a86acc}
+h2{color:#8e2f24}
+.margem{position:absolute;top:0;width:70px;height:100%;pointer-events:none}
+main{position:relative;padding-left:48px;padding-right:48px}
+</style>
+</head>
+<body>
+<main>
+<h1>Herbário dos Sentimentos</h1>
+<p>Abra a janela do jardim e conte o que mora no seu coração.</p>
+<div id="janela">
+ <svg viewBox="0 0 430 540" aria-hidden="true" stroke="#4a2a14" stroke-width="2">
+  <path d="M190 190Q205 330 180 470H260Q232 330 242 190z" fill="#e8d3a6"/>
+  <path d="M188 255q28 28 58 0l8 22q-36 24-74 0z" fill="#d9ba84"/>
+  <path d="M25 190Q90 150 155 60Q215 5 280 65Q330 150 405 190Q215 240 25 190z" fill="#a63a22"/>
+  <path d="M25 190Q215 240 405 190Q330 232 215 232T25 190z" fill="#b8915f"/>
+  <g id="laminas" fill="none" stroke-width="1"></g>
+  <g fill="#f4e3bd"><ellipse cx="180" cy="75" rx="13" ry="9"/><ellipse cx="245" cy="105" rx="17" ry="11"/><ellipse cx="135" cy="135" rx="15" ry="10"/><ellipse cx="210" cy="150" rx="9" ry="7"/><ellipse cx="312" cy="160" rx="14" ry="9"/><ellipse cx="82" cy="177" rx="9" ry="6"/></g>
+  <path d="M90 500q40-45 95-30t80-5q60-5 90 35z" fill="#5d6b32"/>
+  <g fill="#c98b45"><path d="M125 480v-38h8v38"/><path d="M104 445q25-45 50 0z"/><path d="M296 480v-55h8v55"/><path d="M276 428q24-50 48 0z"/></g>
+  <g id="jardim"></g>
+ </svg>
+ <form id="form"><label for="busca">Hoje eu sinto...</label><input id="busca" autocomplete="off"></form>
+</div>
+<p id="aviso" aria-live="polite">Escreva um sentimento e aperte Enter.</p>
+<section id="ficha" hidden>
+ <figure><img id="foto" alt=""><figcaption><div id="nome"></div><i id="cientifico"></i></figcaption></figure>
+ <article>
+  <h2>O que ela diz</h2><p id="sentido"></p>
+  <h2>Sua história</h2><p id="historia"></p>
+  <h2>Da enciclopédia</h2><p id="wiki"></p><a id="fonte" target="_blank" rel="noopener">Ler na Wikipédia</a>
+ </article>
+</section>
+</main>
+<script>
+// sentimentos | nome | nome científico | artigo na Wikipédia | história
+const FLORES=[
+['amor paixao apaixonado apaixonada desejo','Rosa vermelha','Rosa × hybrida','Rosa','Os gregos a ligavam a Afrodite. Conta o mito que o vermelho veio do sangue da deusa, ferida pelos espinhos ao correr até Adônis.'],
+['saudade lembranca nostalgia falta','Miosótis','Myosotis sylvatica','Myosotis','Uma lenda alemã conta que um cavaleiro, levado pelo rio ao colher a flor, lançou-a à amada pedindo que não o esquecesse.'],
+['esperanca esperancoso esperancosa otimismo','Campânula-branca','Galanthus nivalis','Galanthus nivalis','Floresce ainda no fim do inverno europeu. Uma lenda diz que um anjo transformou flocos de neve nesta flor para consolar Eva.'],
+['tristeza triste luto pesar melancolia dor','Jacinto','Hyacinthus orientalis','Hyacinthus orientalis','No mito grego, Apolo fez nascer uma flor do sangue do jovem Jacinto, morto por um disco. A flor do mito talvez não seja a que hoje leva o nome.'],
+['alegria alegre felicidade feliz euforia entusiasmo','Girassol','Helianthus annuus','Girassol','Cultivado há milênios por povos das Américas, chegou à Europa no século XVI e virou símbolo de luz e contentamento.'],
+['paz pureza alivio','Lírio-branco','Lilium candidum','Lilium candidum','Na mitologia grega nasceu do leite de Hera. Na arte cristã, tornou-se a flor da pureza e da Anunciação.'],
+['calma calmo calma serenidade ansiedade ansioso ansiosa estresse','Lavanda','Lavandula angustifolia','Lavandula angustifolia','Os romanos perfumavam banhos e roupas com ela. Seu nome costuma ser associado ao verbo latino lavare, lavar.'],
+['amizade companheirismo lealdade','Astromélia','Alstroemeria','Alstroemeria','Nativa da América do Sul, recebeu de Lineu o nome em homenagem a um amigo e aluno, o barão sueco Clas Alströmer.'],
+['gratidao grato grata','Hortênsia','Hydrangea macrophylla','Hydrangea macrophylla','No Japão, conta-se que um imperador ofereceu hortênsias a uma família como gratidão e pedido de desculpas.'],
+['orgulho orgulhoso orgulhosa vaidade','Narciso','Narcissus poeticus','Narcissus','Narciso apaixonou-se pelo próprio reflexo e definhou à beira da água. No lugar dele, surgiu a flor.'],
+['coragem corajoso corajosa forca determinacao','Gladíolo','Gladiolus','Gladiolus','O nome vem do latim gladius, espada, pelo formato das folhas. A tradição o associa aos gladiadores vitoriosos.'],
+['raiva irritado irritada odio ira ressentimento','Petúnia','Petunia × atkinsiana','Petúnia','Originária da América do Sul. Na linguagem vitoriana das flores, oferecer petúnias podia indicar ressentimento.'],
+['medo pavor receio assustado assustada inseguranca','Hipericão','Hypericum perforatum','Hypericum perforatum','Na Europa antiga era pendurado em portas e janelas, pois se acreditava que afastava maus espíritos e os medos da noite.'],
+['solidao sozinho sozinha isolamento','Urze','Calluna vulgaris','Calluna vulgaris','Cobre charnecas frias e vazias da Europa, e na linguagem das flores ficou ligada à solidão. Seus ramos já serviram para fazer vassouras.'],
+['ciume inveja','Calêndula','Calendula officinalis','Calendula officinalis','O nome vem do latim calendae, o primeiro dia do mês, pela longa floração. Na floriografia vitoriana podia falar de ciúme.'],
+['cansaco cansado cansada sono consolo exaustao','Papoula','Papaver rhoeas','Papaver rhoeas','Os antigos ligavam as papoulas a Hipnos e Morfeu, divindades do sono e dos sonhos.'],
+['ternura carinho inocencia afeto','Margarida','Bellis perennis','Bellis perennis','Em inglês, seu nome vem de olho do dia, pois ela se abre com o sol e se fecha ao anoitecer.'],
+['admiracao encanto respeito','Camélia','Camellia japonica','Camellia japonica','Vinda do leste da Ásia, recebeu de Lineu um nome em homenagem ao botânico jesuíta Georg Joseph Kamel.'],
+['fe confianca','Íris','Iris germanica','Iris germanica','Leva o nome da deusa grega do arco-íris, mensageira que ligava o céu à terra.'],
+['timidez timido timida vergonha','Peônia','Paeonia lactiflora','Paeonia lactiflora','Uma lenda conta que uma ninfa envergonhada se escondeu entre as peônias, que coraram junto com ela.'],
+['duvida confusao confuso confusa perplexidade','Nigela','Nigella damascena','Nigella damascena','Suas flores se escondem em uma névoa de folhas finas, por isso os ingleses a chamam de amor na névoa.'],
+['decepcao frustracao desprezo magoa','Cravo-amarelo','Dianthus caryophyllus','Dianthus caryophyllus','Cultivado desde a Antiguidade, ganhou na linguagem vitoriana, em sua cor amarela, o sentido de desprezo e decepção.'],
+['surpresa surpreso surpresa espanto assombro','Dama-da-noite','Epiphyllum oxypetalum','Epiphyllum oxypetalum','Sua grande flor branca se abre à noite e murcha antes do amanhecer, surpreendendo quem a espera.'],
+['nojo repulsa aversao asco','Raflésia','Rafflesia arnoldii','Rafflesia arnoldii','Nativa do Sudeste Asiático, produz uma das maiores flores do mundo e exala cheiro de carne podre para atrair moscas.'],
+['arrependimento arrependido arrependida culpa culpado culpada perdao','Tulipa-branca','Tulipa gesneriana','Tulipa','As tulipas causaram uma febre de especulação na Holanda do século XVII. Hoje, as brancas costumam acompanhar pedidos de perdão.'],
+['humildade humilde modestia','Violeta','Viola odorata','Viola odorata','Pequena e escondida entre as folhas, tornou-se na tradição europeia o retrato da modéstia.'],
+['superacao renascimento resiliencia paciencia','Lótus','Nelumbo nucifera','Nelumbo nucifera','Nasce na lama e se abre limpa sobre a água. É sagrada em tradições do hinduísmo e do budismo.'],
+['liberdade livre sonho sonhador sonhadora','Dente-de-leão','Taraxacum officinale','Taraxacum officinale','O nome lembra os dentes de um leão, pelas folhas recortadas. Soprar suas sementes é um antigo costume de fazer pedidos.'],
+['seducao encantamento sensualidade','Jasmim','Jasminum officinale','Jasminum','Seu perfume, mais intenso à noite, é usado há séculos em óleos e perfumes.'],
+['vulnerabilidade vulneravel delicadeza saudosismo comocao emocionado emocionada','Flor de cerejeira','Prunus serrulata','Prunus serrulata','No Japão, sua queda rápida lembra que a beleza e a vida são passageiras, motivo das festas de contemplação chamadas hanami.']
+];
+const $=id=>document.getElementById(id);
+const limpar=t=>t.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let pedido=0;
+
+async function mostrar(termo){
+ const n=++pedido,palavras=limpar(termo).split(/[^a-z]+/),f=FLORES.find(f=>f[0].split(' ').some(k=>palavras.includes(k)));
+ $('ficha').hidden=true;
+ if(!f){$('aviso').textContent='Ainda não há flor para esse sentimento. Tente dizer com outra palavra.';return}
+ $('aviso').textContent='Colhendo a flor...';
+ const params=new URLSearchParams({action:'query',format:'json',origin:'*',redirects:1,titles:f[3],prop:'extracts|pageimages|info',exintro:1,explaintext:1,piprop:'thumbnail',pithumbsize:800,inprop:'url'});
+ try{
+  const r=await fetch('https://pt.wikipedia.org/w/api.php?'+params);
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const p=Object.values((await r.json()).query.pages)[0];
+  if(n!==pedido)return;
+  if(p.missing!==undefined)throw new Error('artigo não encontrado');
+  $('nome').textContent=f[1];$('cientifico').textContent=f[2];
+  $('sentido').textContent=`Para o que você escreveu, “${termo.trim()}”, o herbário colheu esta flor.`;
+  $('historia').textContent=f[4];
+  const t=p.extract||'Sem resumo disponível.';
+  $('wiki').textContent=t.length>420?t.slice(0,420).replace(/\s+\S*$/,'')+'…':t;
+  $('fonte').href=p.fullurl;
+  const img=$('foto');img.classList.remove('revela');
+  img.hidden=!p.thumbnail;
+  if(p.thumbnail){img.onload=()=>img.classList.add('revela');img.src=p.thumbnail.source;img.alt=f[1]}
+  $('ficha').hidden=false;
+  $('ficha').scrollIntoView({behavior:'smooth'});
+  $('aviso').textContent=p.thumbnail?'':'A Wikipédia não enviou imagem para esta flor.';
+ }catch(e){if(n===pedido)$('aviso').textContent=`Não foi possível consultar a Wikipédia (${e.message}). Verifique a internet e tente de novo.`}
+}
+
+// lâminas do cogumelo
+for(let x=40;x<400;x+=12)$('laminas').insertAdjacentHTML('beforeend',`<path d="M215 192L${x} ${196+22*Math.sin((x-25)/380*Math.PI)}"/>`);
+// capim e flores aos pés do cogumelo
+for(let i=0;i<16;i++){
+ const x=70+i*19,y=490+(i*13)%22,c=['#d9607a','#f4f0dc','#7f8fc0'][i%3];
+ $('jardim').insertAdjacentHTML('beforeend',`<g class="flor" style="animation-delay:-${i%7}s"><path d="M${x} ${y+14}q-6-20 2-34" fill="none" stroke="#4f6636"/><path d="M${x-6} ${y-12}q8-22 16 0l-4-3-4 4-4-4z" fill="${c}"/></g>`);
+}
+// margem do livro: um ramo florido de um lado, abelhas do outro
+let ramo='<path d="M40 1200Q5 1000 45 800T35 420T48 0" fill="none" stroke="#6b4423" stroke-width="7"/>';
+for(let y=40;y<1180;y+=75){const d=y%2?1:-1,x=36+d*18;
+ ramo+=`<path d="M38 ${y}q${d*12}-18 ${d*20} 0" fill="none" stroke="#6b4423" stroke-width="2"/><ellipse cx="${38-d*14}" cy="${y+30}" rx="14" ry="6" fill="#7d8c45" transform="rotate(${d*30} ${38-d*14} ${y+30})"/><path d="M${x-9} ${y+18}q9-28 18 0l-5-3-4 5-4-5z" fill="#d9607a" stroke="#4a2a14"/>`}
+let abelhas='';
+for(let i=0;i<6;i++){const x=22+(i*17)%30,y=70+i*180;
+ abelhas+=`<g class="flor" style="animation-delay:-${i}s" stroke="#4a2a14"><ellipse cx="${x-4}" cy="${y-11}" rx="7" ry="11" fill="#fffdf0cc"/><ellipse cx="${x+8}" cy="${y-10}" rx="6" ry="9" fill="#fffdf0cc"/><ellipse cx="${x}" cy="${y}" rx="16" ry="10" fill="#e6ad2f"/><path d="M${x-3} ${y-10}v20M${x+6} ${y-9}v18" stroke-width="4"/><circle cx="${x-18}" cy="${y}" r="6" fill="#4a2a14"/></g>`}
+for(const[lado,desenho]of[['right',ramo],['left',abelhas]])
+ document.querySelector('main').insertAdjacentHTML('afterbegin',`<svg class="margem" style="${lado}:-8px" viewBox="0 0 70 1200" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${desenho}</svg>`);
+$('form').onsubmit=e=>{e.preventDefault();mostrar($('busca').value)};
+</script>
+</body>
+</html>
